@@ -1,0 +1,6 @@
+Flask==3.1.3
+Flask-SQLAlchemy
+psycopg2-binary
+openpyxl
+requests
+gunicorn
