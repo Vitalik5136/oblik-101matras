@@ -23,6 +23,8 @@ if "${{" in db_url:   # змінна не підставилась — прац�
     db_url = "sqlite:///oblik.db"
 if db_url.startswith("postgres://"):
     db_url = db_url.replace("postgres://", "postgresql://", 1)
+if db_url.startswith("postgresql://"):   # явно вказуємо драйвер psycopg2 (новий SQLAlchemy шукає інший)
+    db_url = db_url.replace("postgresql://", "postgresql+psycopg2://", 1)
 app.config["SQLALCHEMY_DATABASE_URI"] = db_url
 app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {"pool_pre_ping": True}
 app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024
